@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/dpw.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <h1>Die per Wafer / Panel Calculator</h1>
+    </header>
+    <main>
+        <div class="dpw-container">
+            <div class="control-panel">
+                <div class="opt-card">
+                    <h3 class="opt-card__title">Wafer type</h3>
+                    
+                    <div class="opt-card__radio">
+                        <div class="opt-card__radio-group">
+
+                            <input type="radio" name="radio" checked="" id="wafer-selected">
+                            <label class="opt-card__radio-label first-label" for="wafer-selected">Wafer</label>
+
+
+                            <input type="radio" name="radio" id="panel-selected">
+                            <label class="opt-card__radio-label last-label" for="panel-selected">Panel</label>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="opt-card">
+                    <h3 class="opt-card__title">Wafer Size</h3>
+
+                    <div class="input-field">
+                        <div class="input-field__label">
+                            <span class="input-field__desc">Diameter</span>
+                            <span class="input-field__note">mm</span>
+                        </div>
+                        <input class="input-field__input" type="number" step="0.01" placeholder="Enter wafer size">
+                    </div>
+
+                    <div class="input-field__quick-option">
+                        <button class="opt-card-btn">4" (D100)</button>
+                        <button class="opt-card-btn">6" (D150)</button>
+                        <button class="opt-card-btn">8" (D200)</button>
+                        <button class="opt-card-btn">12" (D300)</button>
+                    </div>
+                </div>
+
+                <div class="opt-card">
+                    <h3 class="opt-card__title">Panel Size</h3>
+
+                    <div class="input-field__layout">
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Width</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01" placeholder="Enter die width">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Height</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01" placeholder="Enter die height">
+                        </div>
+                    </div>
+
+                    <div class="input-field__quick-option">
+                        <button class="opt-card-btn">50.8x50.8</button>
+                        <button class="opt-card-btn">310x310</button>
+                        <button class="opt-card-btn">510x515</button>
+                        <button class="opt-card-btn">600x600</button>
+                    </div>
+                </div>
+
+                <div class="opt-card">
+                    <h3 class="opt-card__title">Die Specifications</h3>
+
+                    <div class="input-field__layout">
+
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Die Width</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01" placeholder="Enter die width">
+                        </div>
+
+
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Die Height</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01" placeholder="Enter die height">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Scribe Line</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01" placeholder="Enter scribe line">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="input-field__label">
+                                <span class="input-field__desc">Edge Exclusion</span>
+                                <span class="input-field__note">mm</span>
+                            </div>
+                            <input class="input-field__input" type="number" step="0.01"
+                                placeholder="Enter edge exclusion">
+                        </div>
+                    </div>
+
+                    <div class="opt-card">
+                        <h3 class="opt-card__title">Layout Options</h3>
+
+                        <div class="input-field__layout">
+                            <div class="input-field">
+                                <div class="input-field__label">
+                                    <span class="input-field__desc">Offset-X</span>
+                                    <span class="input-field__note">mm</span>
+                                </div>
+                                <input class="input-field__input" type="number" step="0.01"
+                                    placeholder="Enter offset-x">
+                            </div>
+
+                            <div class="input-field">
+                                <div class="input-field__label">
+                                    <span class="input-field__desc">Offset-Y</span>
+                                    <span class="input-field__note">mm</span>
+                                </div>
+                                <input class="input-field__input" type="number" step="0.01"
+                                    placeholder="Enter offset-y">
+                            </div>
+                        </div>
+
+
+                        <div class="input-field__label">
+                            <span class="input-field__desc">Origin Alignment</span>
+                        </div>
+                        <input type="radio" name="origin" id="die-center">
+                        <label for="die-center">die as center</label>
+
+                        <input type="radio" name="origin" id="wafer-center">
+                        <label for="wafer-center">wafer as center</label>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="display">
+                <div class="status-bar">
+                    <span>Total Dies:</span>
+                    <span>Full die:</span>
+                    <span>Partial die:</span>
+                </div>
+                <canvas id="myCanvas" width="800" height="600"></canvas>
+            </div>
+        </div>
+    </main>
+
+</body>
+<script src="app.js"></script>
+
+</html>

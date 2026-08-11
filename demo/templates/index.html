@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DPW Wafer Map V7</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h1>DPW Fab Wafer Map</h1>
+
+<div class="panel">
+<label>Wafer(mm)
+<input id="wafer" value="300">
+</label>
+
+<label>Edge Exclusion(mm)
+<input id="edge" value="3">
+</label>
+
+<label>Die Width(um)
+<input id="dw" value="500">
+</label>
+
+<label>Die Height(um)
+<input id="dh" value="800">
+</label>
+
+<label>Scribe X(um)
+<input id="sx" value="80">
+</label>
+
+<label>Scribe Y(um)
+<input id="sy" value="80">
+</label>
+
+<button onclick="calculate()">Calculate</button>
+</div>
+
+<div class="result" id="result">
+Waiting...
+</div>
+
+<div class="map">
+<canvas id="canvas" width="800" height="800"></canvas>
+<div id="tooltip"></div>
+</div>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

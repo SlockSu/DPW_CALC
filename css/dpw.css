@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", Inter, sans-serif;
+    
+    --background-color-white: #ffffff;
+    --background-color-blue: #3b82f6;
+
+    --font-color-black: #111827;
+    --font-color-gray: #4b5563;
+    --font-color-white: #ffffff;
+    --placeholder-color-gray: #9ca3af;
+
+    --border-color-white: #d1d5db;
+    --border-color-gray-light: #9ca3af;
+    --border-color-gray-deep: #475569;
+    --border-color-blue: #2260ff;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    
+    --padding-1: 4px;
+    --padding-2: 8px;
+    --padding-3: 12px;
+    --padding-4: 16px;
+    --rounded-lg: 10px;
+
+    --margin-1: 4px;
+    --margin-2: 8px;
+    --margin-3: 12px;
+
+}
+
+.dpw-container {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/* Input field */
+.input-field__layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.input-field {
+    width: 250px;
+    padding: var(--padding-4);
+    background: var(--background-color-white);
+    border-radius: var(--rounded-lg);
+}
+
+.input-field__label {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: var(--padding-1);
+}
+
+.input-field__desc {
+    color: var(--font-color-gray);
+    font-size: var(--font-size-sm);
+}
+
+.input-field__note {
+    color: var(--placeholder-color-gray);
+    font-size: var(--font-size-xs);
+}
+
+.input-field__input {
+    width: 100%;
+    padding: var(--padding-3);
+    color: var(--font-color-black);
+    background: transparent;
+    border: 1px solid var(--border-color-white);
+    border-radius: var(--rounded-lg);
+    outline: none;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.input-field__input::placeholder {
+    color: var(--placeholder-color-gray);
+}
+
+.input-field__input:hover {
+    border-color: var(--border-color-gray-light);
+}
+
+.input-field__input:focus {
+    border-color: var(--border-color-gray-deep);
+    box-shadow: 0 0 0 3px rgb(71 85 105 / 12%);
+}
+
+.input-field__quick-option {
+    padding: var(--padding-4);
+}
+/* Button */
+
+.opt-card-btn {
+    min-width: 60px;
+    height: 40px;
+    padding: var(--padding-2) var(--padding-3);
+    color: var(--font-color-gray);
+    background: transparent;
+    border: 1px solid var(--border-color-white);
+    border-radius: var(--rounded-lg);
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.opt-card-btn:hover {
+    color: var(--font-color-white);
+    background: var(--background-color-blue);
+    transition: all 0.3s ease;
+}
+
+/* radio button */
+.opt-card__radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--margin-2);
+    justify-content: left;
+}
+
+.opt-card__radio input[type="radio"] {
+    display: none;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+}
+
+.opt-card__radio label {
+    width: 30%;
+    display: block;
+    background-color: var(--background-color-white);
+    padding: var(--padding-3);
+    position: relative;
+    box-shadow: 0 0 0 1px var(--border-color-white);
+    color: var(--font-color-black);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.opt-card__radio .first-label {
+    border-radius: var(--rounded-lg) 0 0 var(--rounded-lg);
+}
+
+.opt-card__radio .last-label {
+    border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+}
+
+.opt-card__radio input[type="radio"]:checked + label {
+    background-color: var(--background-color-blue);
+    color: var(--font-color-white);
+}
+
+.opt-card__radio label:hover {
+    box-shadow: 0 0 0 1px var(--border-color-gray-light);
+}
